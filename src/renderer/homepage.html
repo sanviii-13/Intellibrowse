@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IntelliBrowse Homepage</title>
+  <!-- Load Inter font for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Colors matching IntelliBrowse Slate dark theme */
+      --bg-primary: #0f172a;      /* Slate 900 */
+      --bg-secondary: #1e293b;    /* Slate 800 */
+      --text-primary: #f8fafc;    /* Slate 50 */
+      --text-secondary: #94a3b8;  /* Slate 400 */
+      --text-muted: #64748b;      /* Slate 500 */
+      
+      /* Glowing Accents */
+      --accent-primary: #6366f1;   /* Indigo 500 */
+      --accent-secondary: #c084fc; /* Vibrant Purple */
+      --accent-glow: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(192, 132, 252, 0.05) 50%, transparent 100%);
+      
+      /* Glassmorphism */
+      --glass-bg: rgba(30, 41, 59, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-border-focus: rgba(99, 102, 241, 0.5);
+      --glass-blur: blur(16px);
+      
+      /* Transitions */
+      --transition-smooth: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Breathtaking Glowing Background Effects */
+    body::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -10%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.08), transparent 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      left: -10%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(192, 132, 252, 0.05), transparent 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      padding: 24px 24px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10;
+      animation: load-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes load-in {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* BRANDING & LOGO */
+    .brand-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      user-select: none;
+    }
+
+    /* Original branding Logo design using CSS & SVG */
+    .brand-logo {
+      width: 80px;
+      height: 80px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.3));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+
+    .brand-title {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      background: linear-gradient(135deg, #ffffff 40%, var(--accent-primary) 70%, var(--accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+
+    .brand-tagline {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* CENTERED SEARCH BAR */
+    .search-form {
+      width: 100%;
+      max-width: 580px;
+      margin-bottom: 24px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      width: 100%;
+      height: 56px;
+      border-radius: 28px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      display: flex;
+      align-items: center;
+      padding: 0 8px 0 20px;
+      box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+      transition: all var(--transition-smooth);
+    }
+
+    .search-wrapper:focus-within {
+      border-color: var(--glass-border-focus);
+      background-color: rgba(30, 41, 59, 0.85);
+      box-shadow: 0 0 25px rgba(99, 102, 241, 0.25), 0 10px 40px -10px rgba(0, 0, 0, 0.6);
+      transform: scale(1.01);
+    }
+
+    /* Magnifying glass icon */
+    .search-icon {
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 14px;
+      flex-shrink: 0;
+    }
+
+    .search-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .search-input {
+      flex: 1;
+      height: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 400;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-smooth);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .search-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 18px rgba(99, 102, 241, 0.5);
+    }
+
+    .search-button svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2.5;
+    }
+
+    /* FREQUENTLY VISITED SITES */
+    .shortcuts-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shortcuts-header {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      user-select: none;
+    }
+
+    .shortcuts-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .shortcut-card {
+      width: 110px;
+      height: 110px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: all var(--transition-smooth);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .shortcut-card:hover {
+      transform: translateY(-5px);
+      background: rgba(30, 41, 59, 0.85);
+      border-color: rgba(99, 102, 241, 0.3);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4), 0 0 15px rgba(99, 102, 241, 0.15);
+    }
+
+    .icon-container {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition-smooth);
+    }
+
+    .shortcut-card:hover .icon-container {
+      transform: scale(1.1) rotate(2deg);
+    }
+
+    .shortcut-card svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .shortcut-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition-smooth);
+    }
+
+    .shortcut-card:hover .shortcut-name {
+      color: var(--text-primary);
+    }
+
+    /* Shortcut Card Accent Theme Colors (Original icons matching branding) */
+    .card-youtube .icon-container { background-color: rgba(239, 68, 68, 0.12); color: #ef4444; }
+    .card-amazon .icon-container { background-color: rgba(245, 158, 11, 0.12); color: #f59e0b; }
+    .card-github .icon-container { background-color: rgba(248, 250, 252, 0.08); color: #f1f5f9; }
+    .card-gmail .icon-container { background-color: rgba(234, 179, 8, 0.12); color: #eab308; }
+    .card-wikipedia .icon-container { background-color: rgba(99, 102, 241, 0.12); color: #818cf8; }
+
+    /* RESPONSIVE MEDIA QUERIES */
+    @media (max-width: 640px) {
+      .container {
+        padding: 16px 16px;
+      }
+      .brand-container {
+        margin-bottom: 16px;
+      }
+      .brand-title {
+        font-size: 36px;
+      }
+      .brand-logo {
+        width: 70px;
+        height: 70px;
+      }
+      .search-form {
+        max-width: 90%;
+        margin-bottom: 20px;
+      }
+      .shortcuts-grid {
+        gap: 12px;
+      }
+      .shortcut-card {
+        width: 96px;
+        height: 96px;
+      }
+    }
+
+    /* LIGHT THEME VARIABLES OVERRIDES */
+    body.light-theme {
+      --bg-primary: #f1f5f9;      /* Slate 100 */
+      --bg-secondary: #ffffff;    /* White */
+      --text-primary: #0f172a;    /* Slate 900 */
+      --text-secondary: #475569;  /* Slate 600 */
+      --text-muted: #94a3b8;      /* Slate 400 */
+      --glass-bg: rgba(255, 255, 255, 0.7);
+      --glass-border: rgba(15, 23, 42, 0.08);
+      --glass-border-focus: rgba(99, 102, 241, 0.6);
+    }
+    body.light-theme .brand-title {
+      background: linear-gradient(135deg, #0f172a 40%, var(--accent-primary) 70%, var(--accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body.light-theme .search-wrapper:focus-within {
+      background-color: rgba(255, 255, 255, 0.95);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- BRANDING & LOGO -->
+    <div class="brand-container">
+      <div class="brand-logo">
+        <!-- Original geometric modern logo representing IntelliBrowse: A compass merged with smart connections -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="32" stroke="url(#logo-grad-1)" stroke-width="2.5" stroke-dasharray="8 4"/>
+          <circle cx="40" cy="40" r="24" fill="url(#logo-grad-bg)" opacity="0.15" />
+          <circle cx="40" cy="40" r="14" stroke="url(#logo-grad-2)" stroke-width="3" />
+          <!-- compass needle / intelligent spark arrow -->
+          <path d="M40 18L45 35L40 40L35 35L40 18Z" fill="url(#logo-grad-1)" />
+          <path d="M40 62L35 45L40 40L45 45L40 62Z" fill="url(#logo-grad-2)" />
+          <circle cx="40" cy="40" r="3.5" fill="#ffffff" />
+          
+          <defs>
+            <linearGradient id="logo-grad-1" x1="40" y1="18" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#818cf8"/>
+              <stop offset="1" stop-color="#c084fc"/>
+            </linearGradient>
+            <linearGradient id="logo-grad-2" x1="40" y1="40" x2="40" y2="62" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#c084fc"/>
+              <stop offset="1" stop-color="#6366f1"/>
+            </linearGradient>
+            <linearGradient id="logo-grad-bg" x1="16" y1="16" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#818cf8"/>
+              <stop offset="1" stop-color="#c084fc"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1 class="brand-title">IntelliBrowse</h1>
+      <p class="brand-tagline">Browse Smarter with AI</p>
+    </div>
+
+    <!-- CENTERED SEARCH BAR -->
+    <form class="search-form" id="search-form">
+      <div class="search-wrapper">
+        <div class="search-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <input type="text" id="search-box-input" class="search-input" placeholder="Search the web or enter URL" autofocus autocomplete="off" spellcheck="false">
+        <button type="submit" class="search-button" title="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </form>
+
+    <!-- FREQUENTLY VISITED SITES -->
+    <div class="shortcuts-section">
+      <h2 class="shortcuts-header">Frequently Visited Sites</h2>
+      <div class="shortcuts-grid">
+        
+        <!-- YouTube -->
+        <a class="shortcut-card card-youtube" data-url="https://www.youtube.com">
+          <div class="icon-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+            </svg>
+          </div>
+          <span class="shortcut-name">YouTube</span>
+        </a>
+
+        <!-- Amazon -->
+        <a class="shortcut-card card-amazon" data-url="https://www.amazon.com">
+          <div class="icon-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+          </div>
+          <span class="shortcut-name">Amazon</span>
+        </a>
+
+        <!-- GitHub -->
+        <a class="shortcut-card card-github" data-url="https://github.com">
+          <div class="icon-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+          </div>
+          <span class="shortcut-name">GitHub</span>
+        </a>
+
+        <!-- Gmail -->
+        <a class="shortcut-card card-gmail" data-url="https://mail.google.com">
+          <div class="icon-container">
+            <!-- Sleek email letter SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </div>
+          <span class="shortcut-name">Gmail</span>
+        </a>
+
+        <!-- Wikipedia -->
+        <a class="shortcut-card card-wikipedia" data-url="https://www.wikipedia.org">
+          <div class="icon-container">
+            <!-- Globe/Wikipedia W-like lines SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
+          <span class="shortcut-name">Wikipedia</span>
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Handle form submit for URL vs Web Search
+    document.getElementById('search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      let query = document.getElementById('search-box-input').value.trim();
+      if (!query) return;
+
+      let targetUrl = query;
+
+      // Check if input looks like a URL
+      const hasSpace = query.includes(' ');
+      const hasDot = query.includes('.');
+      const protocolRegex = /^[a-zA-Z]+:\/\//;
+
+      if (!protocolRegex.test(query)) {
+        if (hasSpace || !hasDot) {
+          // It's a search term
+          targetUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+        } else {
+          // It's a domain/URL -> default to HTTPS
+          targetUrl = `https://${query}`;
+        }
+      }
+
+      window.location.href = targetUrl;
+    });
+
+    // Handle clicking quick cards
+    document.querySelectorAll('.shortcut-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        const url = card.getAttribute('data-url');
+        window.location.href = url;
+      });
+    });
+
+    // Handle Theme Synchronization with parent
+    function applyTheme() {
+      try {
+        const settingsStr = localStorage.getItem('intellibrowse_settings');
+        if (settingsStr) {
+          const settings = JSON.parse(settingsStr);
+          if (settings.theme === 'light') {
+            document.body.classList.add('light-theme');
+          } else {
+            document.body.classList.remove('light-theme');
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load theme in homepage:', err);
+      }
+    }
+
+    applyTheme();
+
+    // Listen for theme updates from parent localStorage
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'intellibrowse_settings') {
+        applyTheme();
+      }
+    });
+
+    // Also run checks on focus in case storage event is delayed
+    window.addEventListener('focus', applyTheme);
+  </script>
+</body>
+</html>

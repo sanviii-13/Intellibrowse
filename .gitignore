@@ -1,0 +1,6 @@
+node_modules/
+.env
+.model_cache/
+*.db
+dist/
+.temp_embed_*

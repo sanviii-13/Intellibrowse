@@ -1,0 +1,130 @@
+#browser-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-primary);
+  position: relative;
+}
+
+/* TOP TAB BAR CONTAINER */
+#tab-bar-container {
+  height: var(--tab-bar-height);
+  background-color: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--glass-border);
+  padding: 0 12px;
+  gap: 8px;
+  user-select: none;
+}
+
+/* NAVIGATION & URL BAR CONTAINER */
+#nav-bar {
+  height: var(--nav-bar-height);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 16px;
+  z-index: 10;
+}
+
+/* BODY FRAME HOLDING SIDEBAR + WEBVIEWS */
+#app-body {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* LEFT SIDEBAR GRID SPACE */
+#left-sidebar {
+  background-color: var(--bg-primary);
+  border-right: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-normal), width var(--transition-normal);
+  z-index: 5;
+  width: 52px; /* Fixed minimal width */
+  overflow: visible; /* Support tooltips overflow rendering */
+}
+
+/* MAIN WEBVIEW CONTROLLER */
+#webview-container {
+  flex: 1;
+  height: 100%;
+  background-color: #000;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Absolute overlays inside webview container */
+webview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+  border: none;
+  background-color: var(--bg-primary);
+}
+
+webview.active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* MODAL OVERLAYS */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  opacity: 1;
+  transition: opacity var(--transition-fast);
+}
+
+.modal-overlay.hidden {
+  display: none;
+  opacity: 0;
+}
+
+.modal-content {
+  border-radius: var(--border-radius-lg);
+  width: 500px;
+  max-width: 90%;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-premium);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modal-enter var(--transition-normal) ease-out;
+}
+
+.large-modal .modal-content {
+  width: 800px;
+  height: 600px;
+  max-height: 85%;
+}
+
+@keyframes modal-enter {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

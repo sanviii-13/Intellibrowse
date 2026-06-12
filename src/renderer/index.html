@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IntelliBrowse</title>
+  <!-- Link our styling files -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="browser-container">
+    
+    <!-- TOP TAB BAR -->
+    <header id="tab-bar-container">
+      <div id="tabs-scroll-area">
+        <!-- Rendered dynamically by TabBar.js component -->
+        <div id="tabs-list"></div>
+        <button id="btn-new-tab" class="icon-button tooltip" title="Open new tab">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- NAVIGATION & URL BAR -->
+    <nav id="nav-bar">
+      <div class="nav-controls">
+        <button id="btn-hamburger" class="nav-button mobile-only" title="Open Sidebar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <button id="btn-back" class="nav-button" disabled title="Go back">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button id="btn-forward" class="nav-button" disabled title="Go forward">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <button id="btn-refresh" class="nav-button" title="Reload page">
+          <svg id="refresh-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="url-bar-container">
+        <!-- Secure / Protocol badge -->
+        <span id="protocol-badge" class="badge-secure">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </span>
+        <input type="text" id="url-input" placeholder="Search with Google or enter URL" autocomplete="off" spellcheck="false">
+        <!-- Page loading progress bar spinner inside url bar -->
+        <div id="page-loading-spinner" class="spinner-hidden"></div>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Bookmark Active/Inactive toggle button -->
+        <button id="btn-bookmark" class="icon-button tooltip" title="Bookmark page">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </button>
+        <!-- Settings button -->
+        <button id="btn-settings" class="icon-button tooltip" title="Settings">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <!-- Profile button -->
+        <button id="btn-profile" class="icon-button profile-btn tooltip" title="Account Center">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- CONTENT WRAPPER -->
+    <main id="app-body">
+      <!-- VERY THIN LEFT SIDEBAR (Icons-Only) -->
+      <aside id="left-sidebar" class="sidebar-collapsed">
+        <div class="sidebar-menu">
+          <!-- Main tools -->
+          <div class="sidebar-item" id="sidebar-btn-summary" title="Page Summary">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <line x1="10" y1="9" x2="8" y2="9"></line>
+            </svg>
+            <span class="tooltip-text">Summary</span>
+          </div>
+          
+          <div class="sidebar-item" id="sidebar-btn-translate" title="Translate Page">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="tooltip-text">Translate</span>
+          </div>
+
+          <div class="sidebar-item" id="sidebar-btn-read-aloud" title="Read Aloud">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <span class="tooltip-text">Read Aloud</span>
+          </div>
+
+          <div class="sidebar-item" id="sidebar-btn-key-points" title="Key Points">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            <span class="tooltip-text">Key Points</span>
+          </div>
+
+          <div class="sidebar-item" id="sidebar-btn-image-search" title="Image Search">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span class="tooltip-text">Image Search</span>
+          </div>
+
+          <div class="sidebar-item" id="sidebar-btn-qr" title="QR Scanner">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span class="tooltip-text">QR Scanner</span>
+          </div>
+
+          <!-- Separator -->
+          <div class="sidebar-separator"></div>
+
+          <!-- Bottom utilities -->
+          <div class="sidebar-item" id="sidebar-btn-bookmarks" title="Bookmarks">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span class="tooltip-text">Bookmarks</span>
+          </div>
+
+          <div class="sidebar-item" id="sidebar-btn-history" title="History">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span class="tooltip-text">History</span>
+          </div>
+
+          <div class="sidebar-item" id="sidebar-btn-settings" title="Settings">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span class="tooltip-text">Settings</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- SIDEBAR PANEL SLIDEOUT -->
+      <aside id="sidebar-panel" class="sidebar-panel glass hidden">
+        <div class="sidebar-panel-header">
+          <h3 id="sidebar-panel-title">Tools</h3>
+          <button id="btn-close-sidebar-panel" class="sidebar-panel-close-btn">&times;</button>
+        </div>
+        <div class="sidebar-panel-body" id="sidebar-panel-content">
+          <!-- Dynamically populated panel content -->
+        </div>
+      </aside>
+
+      <!-- WEBVIEW PORT & FLOATING AI OVERLAY -->
+      <section id="webview-container">
+        <!-- Rendered dynamically by TabManager.js component -->
+        
+        <!-- RESERVED FLOATING AI BUTTON (Renders absolute at bottom right inside viewport) -->
+        <button id="floating-ai-button" class="ai-button-pulsing" title="IntelliBrowse AI Assistant">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+          </svg>
+        </button>
+
+        <!-- INTELLI AI FLOATING PANEL FRAMEWORK -->
+        <div id="ai-panel" class="ai-panel glass hidden">
+          <div class="ai-panel-header">
+            <div class="ai-panel-title">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="ai-spark-icon">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+              </svg>
+              <span>Intelli AI</span>
+            </div>
+            <button id="btn-close-ai" class="ai-close-button" title="Close Panel">&times;</button>
+          </div>
+          
+          <div class="ai-panel-body">
+            <!-- Mode Switcher -->
+            <div class="ai-mode-switcher">
+              <button id="mode-btn-normal" class="mode-tab active">Normal</button>
+              <button id="mode-btn-study" class="mode-tab">Study</button>
+            </div>
+
+            <!-- Content Area -->
+            <div class="ai-panel-content">
+              <!-- Normal Content Tab: Clean chat interface -->
+              <div id="ai-content-normal" class="ai-tab-content">
+                <div class="ai-chat-container">
+                  <!-- Empty conversations area, scrollable -->
+                  <div id="ai-chat-messages" class="ai-chat-messages-area"></div>
+                  
+                  <!-- AI Translator Panel (Directly above input) -->
+                  <div id="ai-chat-translator" class="chat-translator-box">
+                    <div class="translator-row">
+                      <input type="text" id="chat-trans-search" class="translator-search-input" placeholder="Search language... (e.g. Tam, Jap, Ara)">
+                    </div>
+                    <div id="chat-trans-suggestions" class="translator-suggestions-area"></div>
+                    <div class="translator-actions-row">
+                      <span id="chat-trans-selected">Target: <strong id="chat-trans-lang-label" style="color: var(--accent-primary);">English</strong></span>
+                      <div class="translator-buttons">
+                        <button id="btn-trans-chat-input" class="translator-action-btn" title="Translate your input text">Translate Input</button>
+                        <button id="btn-trans-chat-ai" class="translator-action-btn" title="Translate last AI response">Translate AI</button>
+                        <button id="btn-trans-chat-selection" class="translator-action-btn" title="Translate selected webpage text">Translate Selected</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Message Input and Send Button -->
+                  <div class="ai-chat-input-row">
+                    <input type="text" id="ai-chat-input" class="ai-input-field" placeholder="Message" disabled>
+                    <button id="ai-chat-send" class="ai-send-btn-refined" disabled>▶ Send</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Study Mode Content Tab: Single toolbar containing tools, output, input, and bottom-right Send/Save buttons -->
+              <div id="ai-content-study" class="ai-tab-content hidden">
+                <div class="ai-study-container">
+                  <!-- Single horizontal toolbar containing all tools on one row -->
+                  <div class="ai-study-toolbar">
+                    <button class="study-tool-item active" data-tool="notes">📝 Notes</button>
+                    <button class="study-tool-item" data-tool="flashcards">🃏 Flashcards</button>
+                    <button class="study-tool-item" data-tool="quiz">❓ Quiz</button>
+                    <button class="study-tool-item" data-tool="pdf">📄 PDF Analyzer</button>
+                  </div>
+                  
+                  <!-- Large output display area -->
+                  <div id="ai-study-output" class="ai-study-output-area"></div>
+                  
+                  <!-- Input & bottom controls -->
+                  <div class="ai-study-controls-row">
+                    <input type="text" id="ai-study-input" class="ai-input-field" placeholder="Input" disabled>
+                    <div class="ai-study-buttons-group">
+                      <button id="ai-study-send" class="ai-send-btn-refined" disabled>▶ Send</button>
+                      <button id="ai-study-save" class="ai-save-btn-refined" disabled>💾 Save</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="modal-overlay hidden">
+      <div class="modal-content glass large-modal" style="width: 780px; height: 520px; max-height: 85%;">
+        <div class="modal-header">
+          <h2>Browser Settings</h2>
+          <button id="btn-close-settings" class="close-button">&times;</button>
+        </div>
+        <div class="modal-body" style="display: flex; flex-direction: row; padding: 0; height: calc(100% - 53px); overflow: hidden;">
+          <!-- Left categories navigation -->
+          <div class="settings-sidebar" style="width: 200px; border-right: 1px solid var(--glass-border); background: rgba(0, 0, 0, 0.1); padding: 12px 0; display: flex; flex-direction: column; gap: 2px;">
+            <button class="settings-nav-item active" data-category="general">⚙ General</button>
+            <button class="settings-nav-item" data-category="appearance">🎨 Appearance</button>
+            <button class="settings-nav-item" data-category="homepage">🏠 Homepage</button>
+            <button class="settings-nav-item" data-category="search">🔍 Search Engine</button>
+            <button class="settings-nav-item" data-category="downloads">📥 Downloads</button>
+            <button class="settings-nav-item" data-category="privacy">🔒 Privacy & Security</button>
+            <button class="settings-nav-item" data-category="ai">✨ AI Features</button>
+            <button class="settings-nav-item" data-category="developer">🛠 Developer</button>
+          </div>
+          <!-- Right settings panes -->
+          <div class="settings-panes" style="flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px;">
+            <!-- General Pane -->
+            <div class="settings-pane" id="pane-general">
+              <h3 style="font-size:14px; margin-bottom:12px; color:var(--text-primary);">General Settings</h3>
+              <div class="setting-group" style="margin-bottom: 12px;">
+                <label>Browser Language</label>
+                <select id="setting-language" style="width: 100%;">
+                  <option value="en">English (United States)</option>
+                  <option value="es">Español</option>
+                  <option value="fr">Français</option>
+                  <option value="hi">Hindi</option>
+                </select>
+              </div>
+              <div class="setting-group checkbox-group">
+                <input type="checkbox" id="setting-restore-session">
+                <label for="setting-restore-session">On startup, restore previous session tabs</label>
+              </div>
+            </div>
+
+            <!-- Appearance Pane -->
+            <div class="settings-pane hidden" id="pane-appearance">
+              <h3 style="font-size:14px; margin-bottom:12px; color:var(--text-primary);">Appearance Settings</h3>
+              <div class="setting-group" style="margin-bottom: 12px; gap: 8px;">
+                <label style="display: block; margin-bottom: 4px;">Appearance</label>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <div class="checkbox-group" style="margin-top: 0; display: flex; align-items: center; gap: 6px;">
+                    <input type="radio" id="theme-dark" name="setting-theme" value="dark" checked style="width: auto;">
+                    <label for="theme-dark" style="font-size:13px; color: var(--text-primary); cursor: pointer;">Dark Mode</label>
+                  </div>
+                  <div class="checkbox-group" style="margin-top: 0; display: flex; align-items: center; gap: 6px;">
+                    <input type="radio" id="theme-light" name="setting-theme" value="light" style="width: auto;">
+                    <label for="theme-light" style="font-size:13px; color: var(--text-primary); cursor: pointer;">Light Mode</label>
+                  </div>
+                </div>
+              </div>
+              <div class="setting-group checkbox-group">
+                <input type="checkbox" id="setting-show-bookmarks-bar" checked>
+                <label for="setting-show-bookmarks-bar">Always show bookmarks shortcut icons</label>
+              </div>
+            </div>
+
+            <!-- Homepage Pane -->
+            <div class="settings-pane hidden" id="pane-homepage">
+              <h3 style="font-size:14px; margin-bottom:12px; color:var(--text-primary);">Homepage Settings</h3>
+              <div class="setting-group">
+                <label for="setting-homepage">Default Homepage URL</label>
+                <input type="text" id="setting-homepage-input" placeholder="e.g. homepage.html or https://google.com">
+              </div>
+            </div>
+
+            <!-- Search Pane -->
+            <div class="settings-pane hidden" id="pane-search">
+              <h3 style="font-size:14px; margin-bottom:12px; color:var(--text-primary);">Search Engine Settings</h3>
+              <div class="setting-group">
+                <label for="setting-search-engine">Default Search Engine</label>
+                <select id="setting-search-engine" style="width: 100%;">
+                  <option value="https://www.google.com/search?q=">Google</option>
+                  <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+                  <option value="https://www.bing.com/search?q=">Bing</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Downloads Pane -->
+            <div class="settings-pane hidden" id="pane-downloads">
+              <h3 style="font-size:14px; margin-bottom:12px; color:var(--text-primary);">Downloads Settings</h3>
+              <div class="setting-group" style="margin-bottom: 12px;">
+                <label>Download Location Folder</label>
+                <input type="text" id="setting-download-folder" value="C:\\Users\\Dell\\Downloads" style="width: 100%;">
+              </div>
+              <div class="setting-group checkbox-group">
+                <input type="checkbox" id="setting-ask-download" checked>
+                <label for="setting-ask-download">Ask where to save each file before downloading</label>
+              </div>
+            </div>
+
+            <!-- Privacy Pane -->
+            <div class="settings-pane hidden" id="pane-privacy">
+              <h3 style="font-size:14px; margin-bottom:12px; color:var(--text-primary);">Privacy & Security Settings</h3>
+              <div class="setting-group checkbox-group" style="margin-bottom: 12px;">
+                <input type="checkbox" id="setting-block-trackers" checked>
+                <label for="setting-block-trackers">Block third-party tracking scripts</label>
+              </div>
+              <button class="primary-button" id="btn-clear-cache-settings" style="background-color: var(--accent-danger); font-size:11px; padding:6px 12px;">Clear Browsing History & Bookmarks</button>
+            </div>
+
+            <!-- AI Features Pane -->
+            <div class="settings-pane hidden" id="pane-ai">
+              <h3 style="font-size:14px; margin-bottom:12px; color:var(--text-primary);">AI Preferences Settings</h3>
+              <div class="setting-group" style="margin-bottom: 12px;">
+                <label>Groq Inference Model</label>
+                <select id="setting-ai-model" style="width: 100%;">
+                  <option value=""llama-3.1-8b-instant"">"llama-3.1-8b-instant" (Fast & Precise)</option>
+                  <option value="mixtral-8x7b-32768">mixtral-8x7b-32768 (High Context)</option>
+                  <option value="gemma2-9b-it">gemma2-9b-it (Balanced)</option>
+                </select>
+              </div>
+              <div class="setting-group">
+                <label>AI Temperature (Creativity): <span id="setting-temp-val">0.5</span></label>
+                <input type="range" id="setting-ai-temp" min="0" max="1" step="0.1" value="0.5" style="width: 100%;">
+              </div>
+            </div>
+
+            <!-- Developer Pane -->
+            <div class="settings-pane hidden" id="pane-developer">
+              <h3 style="font-size:14px; margin-bottom:12px; color:var(--text-primary);">Developer Settings</h3>
+              <div class="setting-group checkbox-group">
+                <input type="checkbox" id="setting-dev-mode">
+                <label for="setting-dev-mode">Developer Mode (Enable Web Inspector / DevTools)</label>
+              </div>
+            </div>
+
+            <!-- Save Action Row -->
+            <div class="setting-actions" style="margin-top: auto; border-top: 1px solid var(--glass-border); padding-top: 12px; display: flex; justify-content: flex-end;">
+              <button id="btn-save-settings" class="primary-button" style="padding: 8px 20px;">Save Settings</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE MODAL (Edge-like split pane) -->
+    <div id="profile-modal" class="modal-overlay hidden">
+      <div class="modal-content glass large-modal" style="width: 820px; height: 560px; max-height: 85%;">
+        <div class="modal-header">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; color: var(--accent-color);">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <h2>Account Center</h2>
+          </div>
+          <button id="btn-close-profile-modal" class="close-button">&times;</button>
+        </div>
+        <div class="modal-body" style="display: flex; flex-direction: row; padding: 0; height: calc(100% - 53px); overflow: hidden;">
+          
+          <!-- Left categories navigation -->
+          <div class="profile-sidebar" style="width: 220px; border-right: 1px solid var(--glass-border); background: rgba(0, 0, 0, 0.1); padding: 12px 0; display: flex; flex-direction: column; gap: 2px;">
+            <button class="profile-nav-item active" data-category="overview">👤 Account Overview</button>
+            <button class="profile-nav-item" data-category="account">🔑 Account Information</button>
+            <button class="profile-nav-item" data-category="notes">📝 Saved Notes</button>
+            <button class="profile-nav-item" data-category="bookmarks">🔖 Bookmarks</button>
+            <button class="profile-nav-item" data-category="history">⏳ History</button>
+            <button class="profile-nav-item" data-category="downloads">📥 Downloads</button>
+            <button class="profile-nav-item" data-category="preferences">⚙ Preferences</button>
+          </div>
+          
+          <!-- Right profile panes -->
+          <div class="profile-panes" style="flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px;">
+            
+            <!-- Overview Pane -->
+            <div class="profile-pane" id="profile-pane-overview">
+              <h3 style="font-size:14px; margin-bottom:12px; color:var(--text-primary);">Account Overview</h3>
+              <div style="background:rgba(255,255,255,0.02); border:1px solid var(--glass-border); border-radius:var(--border-radius-md); padding:16px; display:flex; align-items:center; gap:16px; margin-bottom:16px;">
+                <div class="avatar-large" id="profile-overview-avatar" style="width: 60px; height: 60px; font-size: 24px;">G</div>
+                <div>
+                  <h4 id="profile-overview-username" style="font-size:16px; color:var(--text-primary); margin-bottom:4px;">Guest User</h4>
+                  <p id="profile-overview-email" style="font-size:12px; color:var(--text-secondary);">intellibrowse_guest@example.com</p>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:12px;">
+                <div style="background:rgba(255,255,255,0.01); border:1px solid var(--glass-border); border-radius:var(--border-radius-sm); padding:12px; text-align:center;">
+                  <div id="stats-bookmarks-count" style="font-size:20px; font-weight:700; color:var(--accent-color);">0</div>
+                  <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Bookmarks</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.01); border:1px solid var(--glass-border); border-radius:var(--border-radius-sm); padding:12px; text-align:center;">
+                  <div id="stats-history-count" style="font-size:20px; font-weight:700; color:var(--accent-success);">0</div>
+                  <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">History Items</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.01); border:1px solid var(--glass-border); border-radius:var(--border-radius-sm); padding:12px; text-align:center;">
+                  <div id="stats-notes-count" style="font-size:20px; font-weight:700; color:var(--accent-color);">0</div>
+                  <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Saved Study Notes</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Account Information Pane -->
+            <div class="profile-pane hidden" id="profile-pane-account">
+              <h3 style="font-size:14px; margin-bottom:12px; color:var(--text-primary);">Account Credentials</h3>
+              
+              <!-- When NOT logged in (Guest) -->
+              <div id="profile-account-auth-section" class="hidden">
+                <div class="auth-tabs" style="margin-bottom:12px;">
+                  <button id="profile-auth-tab-login" class="auth-tab active" style="flex:1;">Login</button>
+                  <button id="profile-auth-tab-register" class="auth-tab" style="flex:1;">Register</button>
+                </div>
+                <form id="profile-auth-form" style="display:flex; flex-direction:column; gap:12px;">
+                  <div class="setting-group">
+                    <label for="profile-auth-email">Email Address</label>
+                    <input type="email" id="profile-auth-email" placeholder="email@example.com" required style="width: 100%;">
+                  </div>
+                  <div class="setting-group hidden" id="profile-auth-username-group">
+                    <label for="profile-auth-username">Username</label>
+                    <input type="text" id="profile-auth-username" placeholder="Username" style="width: 100%;">
+                  </div>
+                  <div class="setting-group">
+                    <label for="profile-auth-password">Password</label>
+                    <input type="password" id="profile-auth-password" placeholder="••••••••" required style="width: 100%;">
+                  </div>
+                  <button type="submit" id="btn-profile-auth-submit" class="primary-button" style="width:100%; margin-top:6px; padding: 10px;">Login</button>
+                </form>
+                
+                <div class="dropdown-divider" style="margin:16px 0;"></div>
+                
+                <button id="btn-profile-google-login" class="google-login-button" style="width:100%;" disabled>
+                  <svg class="google-icon" viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
+                  </svg>
+                  <span>Continue with Google (Future Update)</span>
+                </button>
+              </div>
+
+              <!-- When logged in -->
+              <div id="profile-account-info-section" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+                <div style="background:rgba(255,255,255,0.02); border:1px solid var(--glass-border); border-radius:var(--border-radius-sm); padding:16px; display:flex; flex-direction:column; gap:12px;">
+                  <div>
+                    <span style="font-size:11px; color:var(--text-muted); display:block; text-transform:uppercase; font-weight:700;">Account Username</span>
+                    <strong id="profile-account-username-display" style="font-size:14px; color:var(--text-primary);">Name</strong>
+                  </div>
+                  <div>
+                    <span style="font-size:11px; color:var(--text-muted); display:block; text-transform:uppercase; font-weight:700;">Registered Email</span>
+                    <strong id="profile-account-email-display" style="font-size:14px; color:var(--text-primary);">email@example.com</strong>
+                  </div>
+                  <div>
+                    <span style="font-size:11px; color:var(--text-muted); display:block; text-transform:uppercase; font-weight:700;">Account Created Date</span>
+                    <strong id="profile-account-created-display" style="font-size:14px; color:var(--text-primary);">N/A</strong>
+                  </div>
+                  <div>
+                    <span style="font-size:11px; color:var(--text-muted); display:block; text-transform:uppercase; font-weight:700;">Status</span>
+                    <strong style="font-size:12px; color:var(--accent-success); display:flex; align-items:center; gap:4px;">
+                      <span style="width:6px; height:6px; background:var(--accent-success); border-radius:50%; display:inline-block;"></span> Active / Logged In
+                    </strong>
+                  </div>
+                </div>
+                <button id="btn-profile-logout" class="primary-button" style="background-color: var(--accent-danger); padding:10px; width:100%;">Logout</button>
+              </div>
+            </div>
+
+            <!-- Saved Notes Pane -->
+            <div class="profile-pane hidden" id="profile-pane-notes">
+              <h3 style="font-size:14px; margin-bottom:12px; color:var(--text-primary);">Saved Study Notes</h3>
+              <div id="profile-notes-list" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+            <!-- Bookmarks Pane -->
+            <div class="profile-pane hidden" id="profile-pane-bookmarks">
+              <h3 style="font-size:14px; margin-bottom:12px; color:var(--text-primary);">Saved Bookmarks</h3>
+              <div id="profile-bookmarks-list" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+            <!-- History Pane -->
+            <div class="profile-pane hidden" id="profile-pane-history">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h3 style="font-size:14px; color:var(--text-primary); margin: 0;">Browsing History</h3>
+                <button id="btn-profile-clear-history" class="primary-button" style="background-color: var(--accent-danger); font-size: 11px; padding: 4px 10px;">Clear History</button>
+              </div>
+              <div id="profile-history-list" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+            <!-- Downloads Pane -->
+            <div class="profile-pane hidden" id="profile-pane-downloads">
+              <h3 style="font-size:14px; margin-bottom:12px; color:var(--text-primary);">Downloads</h3>
+              <div id="profile-downloads-list" style="display: flex; flex-direction: column; gap: 8px;">
+                <div class="empty-state" style="color: var(--text-muted); font-size: 13px; text-align: center; padding: 20px 0;">No active or completed downloads found for this profile.</div>
+              </div>
+            </div>
+
+            <!-- Preferences Pane -->
+            <div class="profile-pane hidden" id="profile-pane-preferences">
+              <h3 style="font-size:14px; margin-bottom:12px; color:var(--text-primary);">User Preferences</h3>
+              <div class="setting-group" style="margin-bottom: 12px;">
+                <label>Startup Behavior</label>
+                <select id="profile-pref-startup" style="width: 100%;">
+                  <option value="homepage">Open Homepage</option>
+                  <option value="restore">Restore previous session tabs</option>
+                </select>
+              </div>
+              <div class="setting-group" style="margin-bottom: 12px;">
+                <label>Search Provider</label>
+                <select id="profile-pref-search" style="width: 100%;">
+                  <option value="https://www.google.com/search?q=">Google</option>
+                  <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+                  <option value="https://www.bing.com/search?q=">Bing</option>
+                </select>
+              </div>
+              <div class="setting-actions">
+                <button id="btn-profile-save-prefs" class="primary-button">Save Preferences</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTE VIEWER DIALOG MODAL -->
+    <div id="profile-note-viewer-modal" class="modal-overlay hidden">
+      <div class="modal-content glass" style="width: 600px; height: 450px; max-height: 80%;">
+        <div class="modal-header">
+          <h2 id="note-viewer-title">Study Note</h2>
+          <button id="btn-close-note-viewer" class="close-button">&times;</button>
+        </div>
+        <div class="modal-body" style="overflow-y: auto; padding: 20px; flex: 1;">
+          <div id="note-viewer-content" style="font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: var(--text-secondary);"></div>
+        </div>
+        <div class="modal-footer" style="padding: 12px 20px; border-top: 1px solid var(--glass-border); display: flex; justify-content: flex-end; gap: 10px;">
+          <button id="btn-note-viewer-copy" class="primary-button" style="background-color: var(--bg-tertiary);">Copy text</button>
+          <button id="btn-note-viewer-close" class="primary-button">Close</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Main renderer script coordinator loaded as module -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
